@@ -382,6 +382,7 @@
       window.SoundEngine.playUnlockSuccess();
       showToast("🔓 导演测试后门已开启（仅本次浏览生效）", 2600);
     }
+    setTimeout(startStagedPreload, 600);
   }
 
   function updateCountdownDisplay() {
@@ -409,6 +410,8 @@
     } else {
       countdownVault.classList.add("hidden");
       stageContainer.classList.remove("hidden");
+      // Start silent background preloading early while user is on Gate 1 (~40s total buffer window!)
+      setTimeout(startStagedPreload, 600);
     }
   }
 
