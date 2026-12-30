@@ -1,0 +1,10 @@
+{
+  "name": "特工 🐖瑞 // 2027 粉色宇宙",
+  "short_name": "🐖瑞粉色宇宙",
+  "description": "廖峰送给 🐖瑞 的 2027.01.12 专属生日空投 & 年后解压百宝箱",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFF6F9",
+  "theme_color": "#FF5E9C",
+  "orientation": "portrait"
+}

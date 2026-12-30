@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#FF5E9C" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="🐖瑞粉色宇宙" />
+  <title>AGENT 🐖瑞 // 2027 粉色宇宙</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./css/style.css?v=4" />
+</head>
+<body>
+  <!-- Ambient Desktop / Mobile Background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Full-screen Celebration / Confetti / Pink Fireworks Canvas -->
+  <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Toast (Backdoor / Hidden Achievements) -->
+  <div id="app-toast" class="app-toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Pink Snap Transition Overlay -->
+  <div id="snap-overlay" class="snap-overlay hidden" aria-hidden="true">
+    <div class="snap-ring"></div>
+    <div class="snap-text">✨ 啪！烦恼清零 ✨</div>
+  </div>
+
+  <!-- Main Mobile-First App Shell -->
+  <div id="app-shell" class="app-shell">
+    <!-- Top Tactical HUD (Tap left badge 5x to bypass anti-spoiler countdown lock) -->
+    <header class="hud-bar">
+      <div id="hud-backdoor" class="hud-left" title="AGENT 🐖瑞 // 2027.01.12">
+        <span class="hud-dot"></span>
+        <span class="hud-code">AGENT 🐖瑞 // 2027.01.12</span>
+      </div>
+      <div class="hud-right">
+        <span id="hud-stage" class="hud-badge">01 / 06</span>
+        <button id="btn-sound" class="hud-icon-btn" type="button" aria-label="开关声音" title="声音开关">
+          🔊
+        </button>
+      </div>
+    </header>
+
+    <!-- Anti-Spoiler Countdown Vault (Shown before 2027.01.12 00:00:00+08:00) -->
+    <section id="countdown-vault" class="countdown-vault hidden" aria-label="防剧透时空锁">
+      <div class="tactical-card vault-card">
+        <div class="card-corner tl"></div>
+        <div class="card-corner br"></div>
+        <div class="mission-tag">TIME LOCKED // 防剧透时空锁</div>
+        <div class="vault-emblem" aria-hidden="true">⏳</div>
+        <h1 class="gate-title">特工 🐖瑞 的绝密空投准备中</h1>
+        <p class="gate-subtitle">
+          嘿嘿，还没到 <strong>2027.01.12 零点</strong> 呢，不许提前偷看哦～<br />
+          乖乖等生日当天再来拆封这份粉色宇宙 🎂
+        </p>
+
+        <div class="countdown-grid" id="countdown-grid">
+          <div class="cd-box">
+            <strong id="cd-days">00</strong>
+            <span>DAYS</span>
+          </div>
+          <div class="cd-box">
+            <strong id="cd-hours">00</strong>
+            <span>HRS</span>
+          </div>
+          <div class="cd-box">
+            <strong id="cd-mins">00</strong>
+            <span>MIN</span>
+          </div>
+          <div class="cd-box">
+            <strong id="cd-secs">00</strong>
+            <span>SEC</span>
+          </div>
+        </div>
+
+        <div class="vault-foot">
+          TARGET UNLOCK // 2027.01.12 00:00:00 (CST)<br />
+          SENDER: 廖峰 💗
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Scrollable Viewport -->
+    <main class="stage-container" id="stage-container">
+
+      <!-- ===================================================== -->
+      <!-- GATE 1: 4位数字密码锁 (0112)                            -->
+      <!-- ===================================================== -->
+      <section id="gate-1" class="gate active" data-stage="1">
+        <div class="tactical-card gate1-card">
+          <div class="card-corner tl"></div>
+          <div class="card-corner br"></div>
+
+          <div class="mission-tag">CLASSIFIED DROP // 绝密空投</div>
+          <div class="agent-emblem" aria-hidden="true">
+            <div class="emblem-ring"></div>
+            <div class="emblem-core">🎯</div>
+          </div>
+          <h1 class="gate-title">特工 🐖瑞，请核验身份</h1>
+          <p class="gate-subtitle">
+            廖峰为你空投了一份 <strong>2027 生日粉色补给</strong><br />
+            输入专属 4 位暗号解锁任务面板
+          </p>
+
+          <!-- PIN Slots -->
+          <div id="pin-slots" class="pin-slots" aria-label="4位数字密码">
+            <div class="pin-slot" data-idx="0"><span></span></div>
+            <div class="pin-slot" data-idx="1"><span></span></div>
+            <div class="pin-slot" data-idx="2"><span></span></div>
+            <div class="pin-slot" data-idx="3"><span></span></div>
+          </div>
+
+          <div id="pin-feedback" class="pin-feedback">
+            HINT // 今天是个超级重要的 4 位数字（月日）🎂
+          </div>
+
+          <!-- Tactical Numeric Keypad -->
+          <div class="keypad" id="keypad">
+            <button type="button" class="key-btn" data-key="1">1</button>
+            <button type="button" class="key-btn" data-key="2">2</button>
+            <button type="button" class="key-btn" data-key="3">3</button>
+            <button type="button" class="key-btn" data-key="4">4</button>
+            <button type="button" class="key-btn" data-key="5">5</button>
+            <button type="button" class="key-btn" data-key="6">6</button>
+            <button type="button" class="key-btn" data-key="7">7</button>
+            <button type="button" class="key-btn" data-key="8">8</button>
+            <button type="button" class="key-btn" data-key="9">9</button>
+            <button type="button" class="key-btn key-fn" data-key="clear">清空</button>
+            <button type="button" class="key-btn" data-key="0">0</button>
+            <button type="button" class="key-btn key-fn" data-key="back">⌫</button>
+          </div>
+
+          <div class="gate1-footer">
+            <span>SENDER: 廖峰</span>
+            <span>TARGET: 杨瑞 (🐖瑞)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- GATE 2: 电子粉色脆皮捏捏三连爆破 + 无限解压工坊            -->
+      <!-- ===================================================== -->
+      <section id="gate-2" class="gate" data-stage="2">
+        <div class="section-header">
+          <div class="mission-tag" id="squishy-mode-tag">MISSION 01 // 物理粉碎压力源</div>
+          <h2 class="section-title" id="squishy-title">脆皮捏捏三连爆破</h2>
+          <p class="section-desc" id="squishy-desc">
+            检测到 🐖瑞 近期存在工作怨气残留，快把这 3 颗脆皮捏捏按到「咔嚓」爆碎！
+          </p>
+        </div>
+
+        <!-- Story Mode Progress Pills (hidden in infinite mode) -->
+        <div id="squishy-steps" class="squishy-steps">
+          <div class="sq-step active" data-step="0">
+            <span class="sq-step-num">01</span>
+            <span class="sq-step-name">粉巧小猪</span>
+          </div>
+          <div class="sq-step" data-step="1">
+            <span class="sq-step-num">02</span>
+            <span class="sq-step-name">草莓蛋糕</span>
+          </div>
+          <div class="sq-step" data-step="2">
+            <span class="sq-step-num">03</span>
+            <span class="sq-step-name">瑞幸冰杯</span>
+          </div>
+        </div>
+
+        <!-- Infinite Mode Controls (Valorant Rank + 4 Skins incl. Hidden Spike + Custom Label) -->
+        <div id="infinite-controls" class="infinite-controls hidden">
+          <div class="rank-card">
+            <div class="rank-top">
+              <div class="rank-badge-wrap">
+                <span id="rank-icon" class="rank-icon">🔩</span>
+                <div>
+                  <div class="rank-eyebrow">VALORANT 解压段位</div>
+                  <div id="rank-name" class="rank-name">黑铁 · 初级碎饼手</div>
+                </div>
+              </div>
+              <div class="rank-count">
+                已捏碎 <strong id="total-crushed">0</strong> 颗
+              </div>
+            </div>
+            <div class="rank-bar-track">
+              <div id="rank-bar-fill" class="rank-bar-fill" style="width: 10%"></div>
+            </div>
+            <div id="rank-next-hint" class="rank-next-hint">再捏碎 3 颗晋升下一段位</div>
+          </div>
+
+          <div class="skin-switcher skin-switcher-4" id="skin-switcher">
+            <button type="button" class="skin-pill active" data-skin="0">🐷 小猪</button>
+            <button type="button" class="skin-pill" data-skin="1">🍰 蛋糕</button>
+            <button type="button" class="skin-pill" data-skin="2">☕ 瑞幸</button>
+            <button type="button" class="skin-pill skin-secret" data-skin="3">🎯 爆能器</button>
+          </div>
+          <div class="custom-label-row">
+            <input
+              id="custom-stress-input"
+              type="text"
+              maxlength="14"
+              placeholder="输入想捏碎的烦心事/上级外号..."
+            />
+            <button id="btn-apply-label" type="button" class="mini-pink-btn">贴上去</button>
+          </div>
+        </div>
+
+        <!-- Interactive Squishy Stage Card -->
+        <div id="squishy-card" class="tactical-card squishy-stage-card">
+          <div class="squishy-top-hud">
+            <div class="stress-target-badge">
+              <span class="target-dot"></span>
+              <span>当前目标：</span>
+              <strong id="squishy-target-label">烦人上级 &amp; 画的大饼</strong>
+            </div>
+            <div class="crack-meter-wrap">
+              <div class="crack-meter-text">
+                <span>脆皮碎裂度</span>
+                <strong id="crack-percent">0%</strong>
+              </div>
+              <div class="crack-bar-track">
+                <div id="crack-bar-fill" class="crack-bar-fill" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Canvas Area for Physics Squishy -->
+          <div id="squishy-canvas-wrap" class="squishy-canvas-wrap">
+            <canvas id="squishy-canvas" width="340" height="320"></canvas>
+            <div id="squishy-float-layer" class="squishy-float-layer" aria-hidden="true"></div>
+            <div id="squishy-tap-hint" class="squishy-tap-hint">👇 用力戳 / 按住狂捏！</div>
+          </div>
+
+          <!-- Supportive Quote Pop Banner on Burst -->
+          <div id="squishy-quote-box" class="squishy-quote-box hidden">
+            <div class="quote-badge" id="squishy-quote-badge">💗 廖峰撑腰补给</div>
+            <p id="squishy-quote-text"></p>
+          </div>
+
+          <!-- Dynamic Action Footer -->
+          <div class="squishy-actions">
+            <button id="btn-next-squishy" type="button" class="primary-btn hidden">
+              下一颗脆皮目标 →
+            </button>
+            <button id="btn-pink-snap" type="button" class="primary-btn snap-btn hidden">
+              ✨ 全部压力清零 · 啪！打个粉色响指 ✨
+            </button>
+            <button id="btn-redip" type="button" class="primary-btn hidden">
+              🍓 一键重新蘸满粉色脆皮（继续捏！）
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- GATE 3: 压轴放映厅：《大紫薯的粉色响指》                   -->
+      <!-- ===================================================== -->
+      <section id="gate-3" class="gate" data-stage="3">
+        <div class="section-header">
+          <div class="mission-tag">MISSION 02 // 专属空投影像</div>
+          <h2 class="section-title">《大紫薯的粉色响指》</h2>
+          <p class="section-desc">
+            响指已生效！戴好耳机或调大音量，查收全宇宙最特别的生日整活大片 🎬
+          </p>
+        </div>
+
+        <div class="tactical-card cinema-card">
+          <div class="cinema-hud">
+            <span class="rec-dot">● REC</span>
+            <span>AGENT_ZR_BDAY_2027.MP4</span>
+            <span class="cinema-res">HD 💗</span>
+          </div>
+
+          <div class="video-frame" id="video-frame">
+            <video
+              id="birthday-video"
+              class="birthday-video"
+              poster="./assets/memories/05.jpg"
+              controls
+              playsinline
+              webkit-playsinline
+              preload="metadata"
+            >
+              <source src="./assets/birthday-video.mp4" type="video/mp4" />
+            </video>
+
+            <!-- Graceful Placeholder when video is not yet placed -->
+            <div id="video-placeholder" class="video-placeholder hidden">
+              <div class="vp-icon">🎬</div>
+              <div class="vp-title">压轴影片槽位已就绪</div>
+              <p class="vp-desc">
+                等你把优化好的视频重命名为 <code>birthday-video.mp4</code> 放入
+                <code>d:\yr\assets\</code>，这里就会自动无缝播放！
+              </p>
+              <label class="secondary-btn file-pick-btn">
+                📂 临时选本地视频试播
+                <input id="local-video-input" type="file" accept="video/*" hidden />
+              </label>
+            </div>
+          </div>
+
+          <div class="cinema-caption">
+            <span>🍿 特别出演：灭霸 / 小浣熊 / 复联教室全员</span>
+            <span>💌 幕后总导演：廖峰</span>
+          </div>
+        </div>
+
+        <div class="gate-nav-cta">
+          <button id="btn-to-gate4" type="button" class="primary-btn">
+            看完啦，进入绝密回忆档案 →
+          </button>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- GATE 4: 双排年度 MVP 结算 + 5张拍立得 + 黑胶祝福 & 原声     -->
+      <!-- ===================================================== -->
+      <section id="gate-4" class="gate" data-stage="4">
+        <div class="section-header">
+          <div class="mission-tag">MISSION 03 // 绝密回忆档案</div>
+          <h2 class="section-title">双排战绩 &amp; 不露脸回忆馆</h2>
+          <p class="section-desc">
+            从 2026.05.03 并肩至今的点滴都在这里，轻点每张拍立得翻开背面看看吧 📸
+          </p>
+        </div>
+
+        <!-- Valorant Dual-Queue Annual MVP Match Summary Card -->
+        <div class="tactical-card mvp-card">
+          <div class="mvp-header">
+            <span class="mvp-pill">MATCH MVP // 🐖瑞 × 廖峰</span>
+            <span class="mvp-since">SINCE 2026.05.03</span>
+          </div>
+
+          <div class="together-box">
+            <div class="together-label">✨ 我们已经并肩同行</div>
+            <div id="together-timer" class="together-timer">--- 天 -- 时 -- 分 -- 秒</div>
+          </div>
+
+          <div class="mvp-stats-grid">
+            <div class="mvp-stat">
+              <span class="ms-lbl">黄金双排</span>
+              <strong class="ms-val">贤者 × 捷风</strong>
+            </div>
+            <div class="mvp-stat">
+              <span class="ms-lbl">最高光认证</span>
+              <strong class="ms-val">零伤四杀 🏆</strong>
+            </div>
+            <div class="mvp-stat">
+              <span class="ms-lbl">专属补给</span>
+              <strong class="ms-val">瑞幸 ∞ · 巧克力 ∞</strong>
+            </div>
+            <div class="mvp-stat">
+              <span class="ms-lbl">2027 胜率预测</span>
+              <strong class="ms-val">开心幸福 100%</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 Polaroid Flip Cards -->
+        <div id="memories-grid" class="memories-grid"></div>
+
+        <!-- Pink Vinyl Radio + Birthday Wishes + Voice Whisper -->
+        <div class="tactical-card vinyl-card">
+          <div class="mission-tag">RADIO // 🐖瑞的粉色黑胶电台</div>
+
+          <div class="vinyl-stage">
+            <div id="vinyl-disc" class="vinyl-disc">
+              <div class="vinyl-grooves"></div>
+              <div class="vinyl-label">
+                <span>2027</span>
+                <strong>🐖瑞</strong>
+                <span>01.12</span>
+              </div>
+              <div class="vinyl-hole"></div>
+            </div>
+            <div id="vinyl-arm" class="vinyl-arm" aria-hidden="true"></div>
+          </div>
+
+          <div class="vinyl-controls">
+            <button id="btn-vinyl-play" type="button" class="vinyl-play-btn">
+              <span id="vinyl-play-icon">▶</span>
+              <span id="vinyl-play-text">播放专属生日音乐</span>
+            </button>
+            <div id="vinyl-status" class="vinyl-status">
+              🎵 专属歌曲《for yr》已装盘 · 单曲循环陪伴中
+            </div>
+            <label class="tiny-link-btn">
+              📂 临时试听其他本地音频
+              <input id="local-audio-input" type="file" accept="audio/*" hidden />
+            </label>
+            <audio id="birthday-audio" preload="auto" loop>
+              <source src="./assets/for-yr.mp3" type="audio/mpeg" />
+            </audio>
+          </div>
+
+          <!-- Highlighted Signature Lyrics -->
+          <div class="lyric-banner">
+            <p class="lyric-line active">「好多时候想证明给很多人看，后来才发现有一个人懂我就足够了」</p>
+            <p class="lyric-line">「不要生病，不要受伤，不要和爱的人分离」</p>
+          </div>
+
+          <!-- Warm Sincere Birthday Wishes -->
+          <div class="wish-box">
+            <div class="wish-header">💌 写给 2027 年的 🐖瑞</div>
+            <div class="wish-body">
+              <p>🐖瑞，生日快乐！🎂</p>
+              <p>
+                愿你新的一岁天天开心、自由自在、平安顺遂，吃不完最爱的甜巧克力，随时都能喝到冰冰凉凉的瑞幸，永远被温柔和好运包围。
+              </p>
+              <p>
+                不管年后做什么决定、走哪条路，都别给自己太大压力——不开心就捏脆皮捏捏、叫我一起去散心。希望未来的每一天，你都只需要负责快乐和幸福。
+              </p>
+            </div>
+
+            <div class="wish-sign">—— 永远陪着你的 廖峰 · 2027.01.12</div>
+          </div>
+        </div>
+
+        <div class="gate-nav-cta">
+          <button id="btn-to-gate5" type="button" class="primary-btn">
+            去吹生日蜡烛、许愿吧 🕯️ →
+          </button>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- GATE 5: 吹蜡烛许愿 + 粉色烟花 + 贤者冰墙破冰终极提问        -->
+      <!-- ===================================================== -->
+      <section id="gate-5" class="gate" data-stage="5">
+        <div class="section-header">
+          <div class="mission-tag">MISSION 04 // 2027 许愿仪式</div>
+          <h2 class="section-title">吹灭蜡烛，点亮粉色烟花</h2>
+          <p class="section-desc">
+            对着手机轻轻吹一口气（或点下方按钮），把 2027 年的心愿封存进星光瓶 ✨
+          </p>
+        </div>
+
+        <!-- Starry Night Pink Candle Cake Card -->
+        <div class="tactical-card candle-night-card" id="candle-card">
+          <div class="night-stars" aria-hidden="true"></div>
+          <div class="candle-status-tag" id="candle-status-tag">🕯️ 烛火燃烧中 · 默念你的 2027 愿望</div>
+
+          <div class="cake-stage">
+            <div class="css-cake">
+              <!-- Candle + Flame + Smoke -->
+              <div class="cake-candle">
+                <div id="candle-flame" class="candle-flame"></div>
+                <div id="candle-smoke" class="candle-smoke hidden">
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+              <div class="cake-strawberry">🍓</div>
+              <div class="cake-cream-top"></div>
+              <div class="cake-choco-drip"></div>
+              <div class="cake-body">
+                <span class="cake-badge">🐖瑞 01.12</span>
+              </div>
+              <div class="cake-plate"></div>
+            </div>
+          </div>
+
+          <!-- Mic Airflow Meter -->
+          <div id="mic-meter-wrap" class="mic-meter-wrap hidden">
+            <span>🎤 正在监听吹气气流…用力呼一口气！</span>
+            <div class="mic-bar-track">
+              <div id="mic-bar-fill" class="mic-bar-fill" style="width: 4%"></div>
+            </div>
+          </div>
+
+          <div id="candle-controls" class="candle-controls">
+            <button id="btn-mic-blow" type="button" class="primary-btn">
+              🎤 开启麦克风，吹灭蜡烛！
+            </button>
+            <button id="btn-tap-blow" type="button" class="secondary-btn candle-fallback-btn">
+              💨 点这里直接吹灭蜡烛
+            </button>
+          </div>
+
+          <!-- 2027 Wish Jar (Revealed after blowing out candle) -->
+          <div id="wish-jar-section" class="wish-jar-section hidden">
+            <div class="jar-title">✨ 蜡烛已吹灭！把 2027 愿望封存入星光瓶</div>
+            <div class="wish-jar-visual">
+              <div class="jar-lid"></div>
+              <div class="jar-glass" id="gate5-jar-stars">
+                <span class="jar-hint-star">⭐</span>
+              </div>
+            </div>
+            <div class="wish-input-row">
+              <input
+                id="wish-input"
+                type="text"
+                maxlength="40"
+                placeholder="写下你的 2027 生日愿望（如：换个神仙工作！）"
+              />
+              <button id="btn-seal-wish" type="button" class="mini-pink-btn">封存 ✨</button>
+            </div>
+            <div id="wish-sealed-msg" class="wish-sealed-msg hidden"></div>
+          </div>
+        </div>
+
+        <!-- Sage Ice Wall + Runaway "才不要" Final Confirmation Card -->
+        <div id="final-choice-card" class="tactical-card final-choice-card hidden">
+          <div class="mission-tag">FINAL PROTOCOL // 终极战术确认</div>
+          <h3 class="fc-question">
+            特工 🐖瑞，新的一岁还要继续让廖峰给你架枪、买瑞幸、一直宠着你吗？
+          </h3>
+
+          <div id="runaway-arena" class="runaway-arena">
+            <button id="btn-choice-yes" type="button" class="primary-btn choice-yes-btn">
+              必须的！💗
+            </button>
+
+            <button id="btn-choice-no" type="button" class="choice-no-btn frozen" data-ice="3">
+              <span class="ice-frost-layer" aria-hidden="true"></span>
+              <span id="no-btn-label" class="no-btn-label">🧊 才不要</span>
+            </button>
+          </div>
+
+          <div id="ice-quip-box" class="ice-quip-box">
+            🧊 贤者冰墙状态：封冻中（剩余耐久 3/3）
+          </div>
+
+          <p class="choice-footnote">
+            （注：系统已锁定最优解，【才不要】已被贤者冰墙封冻——⚠️ 千万别连点 3 下给它破冰哦，否则后果自负 👀🧊）
+          </p>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- GATE 6: 年后长效「廖峰撑腰百宝箱」（粉色扭蛋机替换刮刮乐）   -->
+      <!-- ===================================================== -->
+      <section id="gate-6" class="gate" data-stage="6">
+        <div class="section-header">
+          <div class="mission-tag">MISSION COMPLETE // 长期常驻补给站</div>
+          <h2 class="section-title">🐖瑞 的粉色微赛博扭蛋机</h2>
+          <p class="section-desc">
+            转动粉色拉杆（或摇一摇手机），抽取你的专属撑腰特权、30 颗哄人胶囊或今日吃喝灵感 💊
+          </p>
+        </div>
+
+        <!-- Pink Gacha Capsule Machine Card -->
+        <div class="tactical-card gacha-card">
+          <!-- 3 Pool Tabs -->
+          <div id="gacha-tabs" class="gacha-tabs">
+            <button type="button" class="gacha-tab active" data-mode="coupons">🎟️ 撑腰特权</button>
+            <button type="button" class="gacha-tab" data-mode="comfort">💗 哄人胶囊</button>
+            <button type="button" class="gacha-tab" data-mode="food">🍲 今天吃啥</button>
+          </div>
+
+          <!-- Visual Gacha Machine -->
+          <div class="gacha-machine">
+            <div id="gacha-dome" class="gacha-dome">
+              <span class="g-ball b1"></span>
+              <span class="g-ball b2"></span>
+              <span class="g-ball b3"></span>
+              <span class="g-ball b4"></span>
+              <span class="g-ball b5"></span>
+              <span class="g-ball b6"></span>
+              <span class="g-ball b7"></span>
+              <div class="dome-shine"></div>
+            </div>
+            <div class="gacha-body">
+              <div class="gacha-chute">
+                <span id="gacha-drop-ball" class="gacha-drop-ball">💊</span>
+              </div>
+              <button id="gacha-crank" type="button" class="gacha-crank" aria-label="转动扭蛋拉杆">
+                <span class="crank-bar"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="gacha-cta-row">
+            <button id="btn-gacha-spin" type="button" class="primary-btn">
+              ✨ 转动拉杆 · 扭一颗惊喜胶囊！
+            </button>
+            <button id="btn-enable-shake" type="button" class="tiny-link-btn gacha-shake-btn">
+              📳 点此开启手机「摇一摇」扭蛋
+            </button>
+          </div>
+
+          <!-- Drawn Capsule Result Card -->
+          <div id="gacha-result-card" class="gacha-result-card hidden">
+            <div id="gacha-result-tag" class="mission-tag">SSR // 抽取结果</div>
+            <div id="gacha-result-emoji" class="gr-emoji">🎁</div>
+            <div id="gacha-result-title" class="gr-title"></div>
+            <p id="gacha-result-desc" class="gr-desc"></p>
+            <button id="btn-gacha-redeem" type="button" class="primary-btn hidden">
+              生成兑现凭证 💌（截屏发廖峰）
+            </button>
+          </div>
+
+          <!-- 6-Coupon Collection Gallery -->
+          <div class="coupon-gallery-wrap">
+            <div class="cg-header">
+              <span>🎟️ 廖峰撑腰特权图鉴</span>
+              <strong id="coupon-gallery-count">0 / 6</strong>
+            </div>
+            <div id="coupon-gallery" class="coupon-gallery"></div>
+          </div>
+        </div>
+
+        <!-- 2027 Wish Jar Recap Card -->
+        <div class="tactical-card wish-recap-card">
+          <div class="mission-tag">WISH JAR // 2027 许愿瓶回顾</div>
+          <div id="wish-recap-list" class="wish-recap-list"></div>
+          <div class="wish-input-row" style="margin-top: 10px;">
+            <input
+              id="hub-wish-input"
+              type="text"
+              maxlength="40"
+              placeholder="随时追加一个新的 2027 小心愿..."
+            />
+            <button id="btn-hub-add-wish" type="button" class="mini-pink-btn">投入瓶中</button>
+          </div>
+        </div>
+
+        <!-- Permanent Infinite Squishy Launcher -->
+        <div class="tactical-card infinite-entry-card">
+          <div class="mission-tag">PERMANENT TOOL // 年后上班出气神器</div>
+          <h3 class="ie-title">🍬 无限脆皮捏捏解压机（含隐藏爆能器）</h3>
+          <p class="ie-desc">
+            以后上班被上级气到随时点开这里——支持<strong>自定义烦恼贴纸</strong>、瓦罗兰特 <strong>7 级解压段位晋升</strong>，还有 <strong>🎯 粉色爆能器（酱味大鸡降维打击）</strong> 等你捏爆！
+          </p>
+          <button id="btn-open-infinite" type="button" class="primary-btn">
+            立刻进入无限脆皮捏捏模式 →
+          </button>
+        </div>
+
+        <!-- Add to Home Screen Tip -->
+        <div class="pwa-tip-card">
+          <div class="pwa-tip-title">📱 把粉色宇宙留在手机桌面</div>
+          <p>
+            在浏览器点击 <strong>「分享 / 菜单 → 添加到主屏幕」</strong>，桌面就会多出一个粉色专属图标，以后随时点开捏脆皮、扭蛋听歌～
+          </p>
+          <button id="btn-reset-demo" type="button" class="ghost-reset-btn">
+            🔄 重置全部互动进度（预览测试用）
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Tactical Dock (Strictly hidden until Gate 6 is reached!) -->
+    <nav id="bottom-dock" class="bottom-dock hidden" aria-label="主导航">
+      <button type="button" class="dock-btn" data-target="2" data-infinite="true">
+        <span class="dock-ico">🍬</span>
+        <span class="dock-lbl">脆皮捏捏</span>
+      </button>
+      <button type="button" class="dock-btn" data-target="3">
+        <span class="dock-ico">🎬</span>
+        <span class="dock-lbl">响指片</span>
+      </button>
+      <button type="button" class="dock-btn" data-target="4">
+        <span class="dock-ico">📸</span>
+        <span class="dock-lbl">回忆馆</span>
+      </button>
+      <button type="button" class="dock-btn" data-target="6">
+        <span class="dock-ico">🎁</span>
+        <span class="dock-lbl">扭蛋百宝箱</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Coupon Redeem Modal -->
+  <div id="redeem-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="tactical-card modal-box">
+      <div class="mission-tag">COUPON ACTIVATED // 兑现凭证</div>
+      <div id="modal-emoji" class="modal-emoji">🚗</div>
+      <h3 id="modal-title" class="modal-title">随时出逃散心约会券</h3>
+      <p id="modal-desc" class="modal-desc"></p>
+      <div class="modal-meta">
+        <span>持有人：🐖瑞</span>
+        <span>承兑人：廖峰</span>
+        <span>有效期：永远有效</span>
+      </div>
+      <p class="modal-tip">📸 直接截屏这张凭证发给廖峰，立即生效！</p>
+      <button id="btn-close-modal" type="button" class="primary-btn">收好凭证 💗</button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="./js/audio.js?v=4"></script>
+  <script src="./js/squishy.js?v=4"></script>
+  <script src="./js/gacha.js?v=4"></script>
+  <script src="./js/app.js?v=4"></script>
+</body>
+</html>
