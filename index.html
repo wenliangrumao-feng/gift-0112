@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="🐖瑞粉色宇宙" />
   <title>AGENT 🐖瑞 // 2027 粉色宇宙</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="stylesheet" href="./css/style.css?v=4" />
+  <link rel="stylesheet" href="./css/style.css?v=5" />
 </head>
 <body>
   <!-- Ambient Desktop / Mobile Background -->
@@ -282,10 +282,20 @@
               controls
               playsinline
               webkit-playsinline
-              preload="metadata"
+              preload="none"
             >
-              <source src="./assets/birthday-video.mp4" type="video/mp4" />
+              <source src="./assets/birthday-video.mp4?v=5" type="video/mp4" />
             </video>
+
+            <!-- Tactical Buffering Progress Overlay (shown only if user arrives before background preload finishes) -->
+            <div id="video-loading-overlay" class="video-loading-overlay hidden">
+              <div class="vlo-spinner"></div>
+              <div id="vlo-text" class="vlo-text">📡 正在高速空投大片… 0%</div>
+              <div class="vlo-track">
+                <div id="vlo-fill" class="vlo-fill" style="width: 4%"></div>
+              </div>
+              <div class="vlo-sub">已开启微信秒播极速缓冲，请稍候几秒钟 💗</div>
+            </div>
 
             <!-- Graceful Placeholder when video is not yet placed -->
             <div id="video-placeholder" class="video-placeholder hidden">
@@ -391,8 +401,8 @@
               📂 临时试听其他本地音频
               <input id="local-audio-input" type="file" accept="audio/*" hidden />
             </label>
-            <audio id="birthday-audio" preload="auto" loop>
-              <source src="./assets/for-yr.mp3" type="audio/mpeg" />
+            <audio id="birthday-audio" preload="none" loop>
+              <source src="./assets/for-yr.m4a" type="audio/mp4" />
             </audio>
           </div>
 
@@ -681,9 +691,9 @@
   </div>
 
   <!-- Scripts -->
-  <script src="./js/audio.js?v=4"></script>
-  <script src="./js/squishy.js?v=4"></script>
-  <script src="./js/gacha.js?v=4"></script>
-  <script src="./js/app.js?v=4"></script>
+  <script src="./js/audio.js?v=5"></script>
+  <script src="./js/squishy.js?v=5"></script>
+  <script src="./js/gacha.js?v=5"></script>
+  <script src="./js/app.js?v=5"></script>
 </body>
 </html>

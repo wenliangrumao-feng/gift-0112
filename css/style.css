@@ -914,6 +914,61 @@ html, body {
   color: #ffe6f0;
 }
 
+.video-loading-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: rgba(34, 16, 28, 0.86);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  color: #fff;
+}
+
+.vlo-spinner {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 3.5px solid rgba(255, 133, 179, 0.25);
+  border-top-color: #ff4d8d;
+  animation: spinSlow 0.85s linear infinite;
+  margin-bottom: 12px;
+}
+
+.vlo-text {
+  font-family: var(--mono);
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #ffd1e6;
+  margin-bottom: 10px;
+}
+
+.vlo-track {
+  width: 82%;
+  max-width: 240px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.vlo-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff85b3, #ff4d8d, #ffd166);
+  border-radius: 99px;
+  transition: width 0.2s ease;
+}
+
+.vlo-sub {
+  font-size: 11.5px;
+  color: rgba(255, 214, 232, 0.82);
+}
+
 .vp-icon {
   font-size: 46px;
   margin-bottom: 10px;

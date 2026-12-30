@@ -113,6 +113,9 @@
   let customAudioFailed = false;
   let audioPlaying = false;
   let pausedForVideo = false;
+  let preloadStarted = false;
+  let videoPreloadState = "idle"; // idle | loading | ready | fallback
+  let audioPreloadDone = false;
 
   // FX Particles (Confetti + Pink Fireworks)
   let confettiParticles = [];
@@ -468,6 +471,7 @@
     });
 
     if (num === 2) {
+      startStagedPreload();
       if (opts.infinite) {
         enterInfiniteSquishyMode();
       } else {
@@ -477,11 +481,14 @@
         audioEl.volume = 0.35;
       }
     } else if (num === 3) {
+      startStagedPreload();
+      updateVideoLoadingOverlay();
       if (audioPlaying) {
         pausedForVideo = true;
         pauseVinyl();
       }
     } else if (num === 4 || num === 5 || num === 6) {
+      preloadAudioNow();
       if (!customAudioFailed) {
         audioEl.volume = 0.85;
       }
@@ -785,11 +792,99 @@
   });
 
   // =========================================================
-  // GATE 3: VIDEO CINEMA
+  // GATE 3: VIDEO CINEMA + SMART STAGED BACKGROUND PRELOADER
   // =========================================================
   const videoEl = document.getElementById("birthday-video");
   const videoPlaceholder = document.getElementById("video-placeholder");
   const localVideoInput = document.getElementById("local-video-input");
+  const videoLoadingOverlay = document.getElementById("video-loading-overlay");
+  const vloText = document.getElementById("vlo-text");
+  const vloFill = document.getElementById("vlo-fill");
+
+  function updateVideoLoadingOverlay(pct) {
+    if (!videoLoadingOverlay) return;
+    if (typeof pct === "number") {
+      vloText.textContent = `📡 正在高速空投大片… ${pct}%`;
+      vloFill.style.width = `${Math.max(4, pct)}%`;
+    }
+    if (currentStage === 3 && videoPreloadState === "loading") {
+      videoLoadingOverlay.classList.remove("hidden");
+    } else {
+      videoLoadingOverlay.classList.add("hidden");
+    }
+  }
+
+  function preloadAudioNow() {
+    if (audioPreloadDone) return;
+    audioPreloadDone = true;
+    const srcEl = audioEl.querySelector("source");
+    const audioUrl = srcEl ? srcEl.getAttribute("src") : "./assets/for-yr.mp3";
+    fetch(audioUrl)
+      .then((res) => (res.ok ? res.blob() : Promise.reject()))
+      .then((blob) => {
+        if (!audioPlaying) {
+          audioEl.src = URL.createObjectURL(blob);
+          audioEl.load();
+        }
+      })
+      .catch(() => {});
+  }
+
+  function startStagedPreload() {
+    if (preloadStarted) return;
+    preloadStarted = true;
+
+    // Step 1: Preload all 5 lightweight Polaroid images immediately (~270KB total)
+    MEMORIES.forEach((m) => {
+      const im = new Image();
+      im.src = m.img;
+    });
+
+    // Step 2: Quietly fetch the ~4.9MB video into memory while user plays Gate 2 (~30s)
+    const srcEl = videoEl.querySelector("source");
+    const videoUrl = srcEl ? srcEl.getAttribute("src") : "./assets/birthday-video.mp4";
+    videoPreloadState = "loading";
+    updateVideoLoadingOverlay(5);
+
+    fetch(videoUrl)
+      .then((res) => {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const total = Number(res.headers.get("content-length")) || 0;
+        if (!res.body || !total) {
+          return res.blob();
+        }
+        const reader = res.body.getReader();
+        const chunks = [];
+        let loaded = 0;
+        function pump() {
+          return reader.read().then(({ done, value }) => {
+            if (done) return new Blob(chunks, { type: "video/mp4" });
+            chunks.push(value);
+            loaded += value.byteLength;
+            const pct = Math.min(99, Math.round((loaded / total) * 100));
+            updateVideoLoadingOverlay(pct);
+            return pump();
+          });
+        }
+        return pump();
+      })
+      .then((blob) => {
+        const blobUrl = URL.createObjectURL(blob);
+        videoPreloadState = "ready";
+        videoEl.src = blobUrl;
+        videoEl.load();
+        showVideoReady();
+        updateVideoLoadingOverlay(100);
+        // Step 3: Once video is cached, quietly preload FlowMusic song before Gate 4!
+        preloadAudioNow();
+      })
+      .catch(() => {
+        videoPreloadState = "fallback";
+        videoEl.preload = "auto";
+        updateVideoLoadingOverlay();
+        preloadAudioNow();
+      });
+  }
 
   function showVideoReady() {
     videoEl.classList.remove("hidden");
@@ -854,7 +949,7 @@
         <div class="memory-card-inner">
           <div class="memory-face memory-front">
             <div class="memory-photo-box">
-              <img src="${m.img}" alt="${m.title}" loading="lazy" />
+              <img src="${m.img}" alt="${m.title}" />
               <div class="memory-svg-fallback hidden">
                 <div class="mf-emoji">${m.emoji}</div>
                 <div class="mf-hint">${m.hint}</div>
